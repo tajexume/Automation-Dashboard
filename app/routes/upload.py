@@ -40,8 +40,17 @@ async def upload_log(db: Session = Depends(get_db), file: UploadFile = File(...)
         with open(file_path, "wb") as f:
             f.write(await file.read())
 
-        parsed_data = parse_log_file(file.filename)        
-        new_run = create_test_run(db, file.filename, parsed_data['passed_tests'], parsed_data['failed_tests'])
+        parsed_data = parse_log_file(file.filename)
+        if parsed_data.get("error"):
+            Path(file_path).unlink(missing_ok=True)
+            return {"error": parsed_data["error"]}
+
+        new_run = create_test_run(
+            db,
+            file.filename,
+            parsed_data["passed_tests"],
+            parsed_data["failed_tests"],
+        )
 
         return {"filename": file.filename,
             "file-content-type": file.content_type,
