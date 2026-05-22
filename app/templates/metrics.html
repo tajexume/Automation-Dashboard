@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Metrics Dashboard</title>
+</head>
+<body>
+
+    <h1>Automation Metrics Dashboard</h1>
+
+    <h2>Total Runs: {{ metrics.total_runs }}</h2>
+
+    <h2>Total Passed: {{ metrics.total_passed }}</h2>
+
+    <h2>Total Failed: {{ metrics.total_failed }}</h2>
+
+    <h2>Pass Rate: {{ metrics.pass_rate }}%</h2>
+
+    <iframe name="hiddenFrame" style="display:none;"></iframe>
+
+    <Form action="/upload" method="post" enctype="multipart/form-data" target="hiddenFrame">
+        <input type="file" name="file"></input>
+        <button type="submit" >Upload</button>
+
+    </Form>
+
+</body>
+</html>
